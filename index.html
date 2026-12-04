@@ -267,6 +267,33 @@
     margin-bottom:4px;
   }
 
+  /* ---------- Design history ---------- */
+  .evolution{margin-top:56px; display:grid; gap:36px;}
+  .evo-title{font-size:1.3rem;}
+  .evo-step{display:grid; gap:14px;}
+  .evo-label{
+    display:flex; align-items:center; gap:10px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.8rem; letter-spacing:0.04em; text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .evo-n{
+    display:inline-grid; place-items:center;
+    width:24px; height:24px;
+    border:1px solid var(--rust); color:var(--rust);
+    font-size:0.75rem;
+  }
+  .evo-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:14px;}
+  .evo-grid figure{margin:0; display:flex; flex-direction:column; gap:10px; min-width:0;}
+  .evo-grid img, .evo-grid video{
+    width:100%; aspect-ratio:4/3; object-fit:contain;
+    background:var(--paper-dim); border:1px solid var(--line);
+  }
+  .evo-grid video{object-fit:cover;}
+  .evo-grid .caption{margin-top:0;}
+  a.zoom{display:block; cursor:zoom-in;}
+  a.zoom:focus-visible{outline:2px solid var(--rust); outline-offset:2px;}
+
   /* ---------- Footer ---------- */
   footer{
     background:var(--navy);
@@ -369,10 +396,8 @@
     </div>
     <div class="split reverse">
       <div class="media">
-        <video autoplay loop muted playsinline>
-          <source src="assets/bai-tensile-tester-demo.mp4" type="video/mp4">
-        </video>
-        <div class="caption">Original 3D-printed prototype, pulling a test sample on two axes</div>
+        <a class="zoom" href="assets/bai-full-assembly.jpg" target="_blank" rel="noopener"><img src="assets/bai-full-assembly.jpg" alt="Full biaxial tensile tester on an optical table, with machined aluminum grippers on linear rails driven by two motorized stages"></a>
+        <div class="caption">Full assembly with the machined grippers</div>
       </div>
       <div class="text">
         <p>The first machined gripper fell out of its joint immediately, too fast to see whether the pin or the lip had failed. I recreated it in SolidWorks Motion Study to watch it in slow motion. The cause was insufficient pin and lip engagement, and I sized the fix by iterating both lengths in the simulation.</p>
@@ -387,31 +412,92 @@
       </div>
     </div>
 
-    <div class="media-grid" style="margin-top:56px;">
-      <div>
-        <img src="assets/bai-dovetail-cad.png" alt="CAD isometric view of the dovetail gripper joint alternative">
-        <div class="caption">Alternative: dovetail joint, fully designed, not selected</div>
+    <div class="evolution">
+      <h3 class="evo-title">Design history</h3>
+
+      <div class="evo-step">
+        <div class="evo-label"><span class="evo-n">1</span>Starting point and first design</div>
+        <div class="evo-grid">
+          <figure>
+            <video autoplay loop muted playsinline>
+              <source src="assets/bai-tensile-tester-demo.mp4" type="video/mp4">
+            </video>
+            <figcaption class="caption">Original 3D-printed prototype, pulling a test sample on two axes</figcaption>
+          </figure>
+          <figure>
+            <a class="zoom" href="assets/bai-iter1-cad.jpg" target="_blank" rel="noopener"><img src="assets/bai-iter1-cad.jpg" alt="Side view of the first gripper and clamp design in SolidWorks" loading="lazy"></a>
+            <figcaption class="caption">My first gripper and clamp design</figcaption>
+          </figure>
+        </div>
       </div>
-      <div>
-        <img src="assets/bai-dovetail-views.png" alt="Orthographic drawing views of the dovetail joint design">
-        <div class="caption">Dovetail design, drawing views</div>
+
+      <div class="evo-step">
+        <div class="evo-label"><span class="evo-n">2</span>Second iteration, machined</div>
+        <div class="evo-grid">
+          <figure>
+            <a class="zoom" href="assets/bai-iter2-exploded.jpg" target="_blank" rel="noopener"><img src="assets/bai-iter2-exploded.jpg" alt="Exploded isometric view of the second-iteration clamp, gripper and static base" loading="lazy"></a>
+            <figcaption class="caption">Static gripper, exploded</figcaption>
+          </figure>
+          <figure>
+            <a class="zoom" href="assets/bai-iter2-side.jpg" target="_blank" rel="noopener"><img src="assets/bai-iter2-side.jpg" alt="Side view of the second-iteration clamp, gripper and static base" loading="lazy"></a>
+            <figcaption class="caption">Static gripper, side view</figcaption>
+          </figure>
+          <figure>
+            <a class="zoom" href="assets/bai-iter2-sliding.jpg" target="_blank" rel="noopener"><img src="assets/bai-iter2-sliding.jpg" alt="Side view of the second-iteration sliding gripper with its frame highlighted" loading="lazy"></a>
+            <figcaption class="caption">Sliding gripper version</figcaption>
+          </figure>
+          <figure>
+            <a class="zoom" href="assets/bai-iter2-machined.jpg" target="_blank" rel="noopener"><img src="assets/bai-iter2-machined.jpg" alt="Three machined aluminum parts of the second-iteration gripper on a wood table" loading="lazy"></a>
+            <figcaption class="caption">Machined sample of the second iteration</figcaption>
+          </figure>
+        </div>
       </div>
-      <div>
-        <img src="assets/bai-assembly-cad.png" alt="CAD assembly showing the pin joint gripper mounted on linear guide rails">
-        <div class="caption">Selected design: pin joint, full assembly</div>
+
+      <div class="evo-step">
+        <div class="evo-label"><span class="evo-n">3</span>Final pin joint redesign</div>
+        <div class="evo-grid">
+          <figure>
+            <a class="zoom" href="assets/bai-final-pin-joint-views.jpg" target="_blank" rel="noopener"><img src="assets/bai-final-pin-joint-views.jpg" alt="Side views of the redesigned pin joint clamp parts" loading="lazy"></a>
+            <figcaption class="caption">Redesigned pin joint</figcaption>
+          </figure>
+          <figure>
+            <a class="zoom" href="assets/bai-final-gripper-exploded.jpg" target="_blank" rel="noopener"><img src="assets/bai-final-gripper-exploded.jpg" alt="Exploded isometric view of the final static gripper with pin joint clamp" loading="lazy"></a>
+            <figcaption class="caption">Final static gripper, exploded</figcaption>
+          </figure>
+          <figure>
+            <a class="zoom" href="assets/bai-final-sliding-grippers.jpg" target="_blank" rel="noopener"><img src="assets/bai-final-sliding-grippers.jpg" alt="Isometric view of two final sliding grippers with rail mounting windows" loading="lazy"></a>
+            <figcaption class="caption">Final sliding grippers</figcaption>
+          </figure>
+        </div>
       </div>
-      <div>
-        <img src="assets/bai-pin-joint-views.png" alt="Orthographic drawing views of the selected pin joint design">
-        <div class="caption">Drawing views, selected design</div>
+
+      <div class="evo-step">
+        <div class="evo-label"><span class="evo-n">4</span>Machined, hand-fit and installed</div>
+        <div class="evo-grid">
+          <figure>
+            <a class="zoom" href="assets/bai-final-clamps-machined.jpg" target="_blank" rel="noopener"><img src="assets/bai-final-clamps-machined.jpg" alt="Eight machined aluminum pin joint clamp parts on a workbench" loading="lazy"></a>
+            <figcaption class="caption">Machined pin joint clamps</figcaption>
+          </figure>
+          <figure>
+            <a class="zoom" href="assets/bai-final-grippers-machined.jpg" target="_blank" rel="noopener"><img src="assets/bai-final-grippers-machined.jpg" alt="Eight machined aluminum gripper bodies, static and sliding, on a workbench" loading="lazy"></a>
+            <figcaption class="caption">Machined static and sliding grippers</figcaption>
+          </figure>
+          <figure>
+            <a class="zoom" href="assets/bai-final-on-rail.jpg" target="_blank" rel="noopener"><img src="assets/bai-final-on-rail.jpg" alt="Two assembled machined grippers with clamps mounted on a single linear rail" loading="lazy"></a>
+            <figcaption class="caption">Assembled grippers on a single rail</figcaption>
+          </figure>
+        </div>
       </div>
-    </div>
-    <div style="margin-top:14px;">
-      <img src="assets/bai-machined-parts.jpg" alt="Three machined aluminum gripper components on a wood table">
-      <div class="caption">Machined aluminum gripper components</div>
-    </div>
-    <div style="margin-top:14px;">
-      <img src="assets/bai-clamps-machined.jpg" alt="Eight machined aluminum clamp components on a workbench">
-      <div class="caption">Machined aluminum clamp components</div>
+
+      <div class="evo-step">
+        <div class="evo-label"><span class="evo-n">5</span>Now: assembly stand</div>
+        <div class="evo-grid">
+          <figure>
+            <a class="zoom" href="assets/bai-assembly-stand-cad.jpg" target="_blank" rel="noopener"><img src="assets/bai-assembly-stand-cad.jpg" alt="CAD model of the 3D-printed assembly stand with pockets shaped from the gripper assembly" loading="lazy"></a>
+            <figcaption class="caption">Assembly stand modeled from the negative space of the gripper assembly; printing now</figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </section>
 
