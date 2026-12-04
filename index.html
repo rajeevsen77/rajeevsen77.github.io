@@ -115,6 +115,7 @@
     border-bottom:1px solid var(--line);
   }
   section.project:last-of-type{border-bottom:none;}
+  section{scroll-margin-top:72px;}
 
   .project-head{
     display:flex; justify-content:space-between; align-items:baseline;
@@ -205,6 +206,54 @@
     font-size:0.9rem;
   }
 
+  /* ---------- About ---------- */
+  .about{
+    padding:64px 0 8px;
+  }
+  .about p{
+    max-width:65ch;
+    font-size:1.08rem;
+    margin:0;
+  }
+
+  /* ---------- Problem / what I did / result ---------- */
+  .summary{
+    display:grid;
+    gap:10px;
+    margin:0 0 36px;
+    padding:20px 22px;
+    background:var(--paper-dim);
+    border-left:3px solid var(--rust);
+  }
+  .summary p{margin:0; max-width:80ch;}
+  .summary .k{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--rust);
+    margin-right:8px;
+  }
+  .summary .spec-row{margin-top:8px;}
+
+  .text h3{
+    font-size:1.05rem;
+    margin:24px 0 10px;
+  }
+  .lesson{
+    border-left:2px solid var(--olive);
+    padding-left:14px;
+    margin:20px 0 0;
+  }
+  .lesson .k{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.04em;
+    color:var(--olive);
+    display:block;
+    margin-bottom:4px;
+  }
+
   /* ---------- Footer ---------- */
   footer{
     background:var(--navy);
@@ -212,7 +261,13 @@
     padding:56px 32px 40px;
   }
   footer .wrap{display:flex; justify-content:space-between; flex-wrap:wrap; gap:24px;}
-  footer h3{color:#fff; font-size:1.3rem; margin-bottom:10px;}
+  footer .footer-name{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    color:#fff;
+    font-size:1.3rem;
+    margin:0 0 10px;
+  }
   footer a{text-decoration:none; color:#C9A98A;}
   footer a:hover{color:#fff;}
   footer .cols{display:flex; gap:60px; flex-wrap:wrap;}
@@ -229,7 +284,14 @@
     .split.reverse .text{order:2;}
     .media-grid{grid-template-columns:1fr;}
     section.project{padding:56px 0;}
-    .topbar nav a{margin-left:14px; font-size:0.82rem;}
+    .topbar{flex-direction:column; align-items:flex-start; gap:8px; padding:12px 20px;}
+    .topbar nav{display:flex; gap:16px; max-width:100%; overflow-x:auto; white-space:nowrap; padding-bottom:2px;}
+    .topbar nav a{margin-left:0; font-size:0.85rem;}
+    .wrap{padding:0 20px;}
+    section{scroll-margin-top:96px;}
+    .project-head .meta{text-align:left;}
+    .hero-content{padding:40px 20px 48px;}
+    .spec-row{gap:20px;}
   }
 
   @media (prefers-reduced-motion: reduce){
@@ -242,7 +304,11 @@
 <div class="topbar">
   <div class="name">Rajeev Sen</div>
   <nav>
-    <a href="#airframe">AeroNU</a>
+    <a href="#about">About</a>
+    <a href="#bai">Tensile Tester</a>
+    <a href="#albatross">Albatross</a>
+    <a href="#airframe">Airframe</a>
+    <a href="#airbrake">Airbrake</a>
     <a href="#steadysip">SteadySip</a>
     <a href="#sumo">Sumo Robot</a>
     <a href="#amgen">Amgen</a>
@@ -262,6 +328,11 @@
 
 <div class="wrap">
 
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <p>I'm a second-year Mechanical Engineering student at Northeastern University with a minor in Aerospace, graduating May 2029. From January to June 2027 I'm on co-op at Sora Fuel, designing and fabricating test stands for sustainable aviation fuel. I'm looking for a Summer 2027 internship in aerospace or defense hardware.</p>
+  </section>
+
   <!-- BAI RESEARCH -->
   <section class="project" id="bai">
     <div class="project-head">
@@ -271,6 +342,16 @@
       </div>
       <div class="meta">Jul 2026 — Present<br>Undergraduate Researcher</div>
     </div>
+    <div class="summary">
+      <p><span class="k">Problem</span>The lab's 3D-printed biaxial tensile tester, used for multi-directional elastomer loading, was wearing out and needed to be rebuilt in CNC-machined aluminum.</p>
+      <p><span class="k">What I did</span>Redesigned the gripper joint after the first machined gripper fell out of it, using SolidWorks Motion Study to find the cause. Designed two alternative joints and brought all three to the machine shop.</p>
+      <p><span class="k">Result</span>The shop machined the final parts, I hand-fit them, and they work.</p>
+      <div class="spec-row">
+        <div class="spec"><span class="val">3</span><span class="lbl">joint designs taken to the machinists</span></div>
+        <div class="spec"><span class="val">0.1 mm</span><span class="lbl">pin-slot clearance</span></div>
+        <div class="spec"><span class="val">Machined</span><span class="lbl">fit and working</span></div>
+      </div>
+    </div>
     <div class="split reverse">
       <div class="media">
         <video autoplay loop muted playsinline>
@@ -279,29 +360,30 @@
         <div class="caption">Original 3D-printed prototype, pulling a test sample on two axes</div>
       </div>
       <div class="text">
-        <p>Converting a 3D-printed prototype tensile tester into a fully machined aluminum assembly, built to survive real test loads instead of just holding together for a demo.</p>
-        <p>The first gripper joint I built passed initial checks, then toppled under load — a center-of-gravity and moment problem I hadn't accounted for. I used SolidWorks Motion Study to find where it was actually failing, then evaluated three redesigns (dovetail, T-slot, and a modified pin joint) against machining limits, cost, and size.</p>
-        <p>After consulting two senior machinists on feasibility, cost, and size, I moved forward with a modified pin joint integrated into the tester's sliding gripper assembly and linear guide rails. The machine-shop-ready drawings went out toleranced to ±0.005", and the first machined aluminum components are back from the shop.</p>
-        <div class="spec-row">
-          <div class="spec"><span class="val">±0.005"</span><span class="lbl">toleranced critical dims</span></div>
-          <div class="spec"><span class="val">3</span><span class="lbl">redesigns evaluated</span></div>
-          <div class="spec"><span class="val">2</span><span class="lbl">machinists consulted</span></div>
+        <p>The first machined gripper fell out of its joint immediately, too fast to see whether the pin or the lip had failed. I recreated it in SolidWorks Motion Study to watch it in slow motion. The cause was insufficient pin and lip engagement, and I sized the fix by iterating both lengths in the simulation.</p>
+        <p>I didn't want to rely on that fix alone, so I also fully designed dovetail and T-slot alternatives. The machinists recommended the pin joint: it needed no special tooling, our schedule was tight, and they had seen it work.</p>
+        <p>The joint is a drop-in pinned slot, like a mortise and tenon with the pin on the male side and one female wall left open, so the gripper can move only up and down. On a senior labmate's advice, I tightened the clearance on the pin slot and mating walls to 0.1 mm to remove play in every other direction. I had the parts machined tight so they could be sanded, then hand-fit them myself.</p>
+        <p><strong>Now:</strong> I designed a 3D-printed assembly stand, modeled from the negative space of the gripper assembly, so samples can be laid flat and clamped in place instead of held while each gripper is clamped. It's printing now. The goal is to cut setup time from over 20 minutes to under 5, which I'll measure once it's in use.</p>
+        <p><strong>Next:</strong> the next iteration of the machine.</p>
+        <div class="lesson">
+          <span class="k">WHAT I'D DO DIFFERENTLY</span>
+          Run hand calculations and free-body diagrams before going to simulation, and size clearances from a tolerance stack-up.
         </div>
       </div>
     </div>
 
     <div class="media-grid" style="margin-top:56px;">
       <div>
-        <img src="assets/bai-dovetail-cad.png" alt="CAD isometric view of dovetail gripper joint redesign candidate">
-        <div class="caption">Redesign candidate: dovetail joint — evaluated, not selected</div>
+        <img src="assets/bai-dovetail-cad.png" alt="CAD isometric view of the dovetail gripper joint alternative">
+        <div class="caption">Alternative: dovetail joint, fully designed, not selected</div>
       </div>
       <div>
-        <img src="assets/bai-dovetail-views.png" alt="Orthographic drawing views of dovetail joint design">
+        <img src="assets/bai-dovetail-views.png" alt="Orthographic drawing views of the dovetail joint design">
         <div class="caption">Dovetail design, drawing views</div>
       </div>
       <div>
-        <img src="assets/bai-assembly-cad.png" alt="CAD assembly showing modified pin joint gripper mounted on linear guide rails">
-        <div class="caption">Selected design (modified pin joint), full assembly context</div>
+        <img src="assets/bai-assembly-cad.png" alt="CAD assembly showing the pin joint gripper mounted on linear guide rails">
+        <div class="caption">Selected design: pin joint, full assembly</div>
       </div>
       <div>
         <img src="assets/bai-pin-joint-views.png" alt="Orthographic drawing views of the selected pin joint design">
@@ -310,14 +392,61 @@
     </div>
     <div style="margin-top:14px;">
       <img src="assets/bai-machined-parts.jpg" alt="Three machined aluminum gripper components on a wood table">
-      <div class="caption">Machined aluminum components, fresh off the mill</div>
+      <div class="caption">Machined aluminum gripper components</div>
     </div>
     <div style="margin-top:14px;">
       <img src="assets/bai-clamps-machined.jpg" alt="Eight machined aluminum clamp components on a workbench">
-      <div class="caption">Machined clamp components; gripper and structure assembly still in progress</div>
+      <div class="caption">Machined aluminum clamp components</div>
     </div>
   </section>
 
+  <!-- AERONU - ALBATROSS -->
+  <section class="project" id="albatross">
+    <div class="project-head">
+      <div>
+        <h2>Project Albatross: Steerable Glider Recovery</h2>
+        <div class="project-sub">AeroNU, Northeastern Aerospace Club — Co-Lead</div>
+      </div>
+      <div class="meta">Aug 2026 — Present</div>
+    </div>
+    <div class="summary">
+      <p><span class="k">Problem</span>Club rockets come down under a standard parachute, so the wind decides where they land. An earlier club project, Wyatt, tried internal plunger deployment through the nosecone, and it never worked.</p>
+      <p><span class="k">What I do</span>Co-lead a 6-person team and run twice-weekly meetings. I developed the side-pod architecture, did all the OpenRocket and SolidWorks work, and co-led a Preliminary Design Review (PDR) where reviewers from other teams challenged our decisions.</p>
+      <p><span class="k">Status</span>Preliminary design. A second PDR is planned because the design has changed.</p>
+      <div class="spec-row">
+        <div class="spec"><span class="val">169 cm</span><span class="lbl">length (preliminary)</span></div>
+        <div class="spec"><span class="val">3.4 kg</span><span class="lbl">mass (preliminary)</span></div>
+        <div class="spec"><span class="val">J-class</span><span class="lbl">motor</span></div>
+        <div class="spec"><span class="val">2.1–2.5 cal</span><span class="lbl">stability target</span></div>
+        <div class="spec"><span class="val">&lt; 1,000 m</span><span class="lbl">apogee target</span></div>
+      </div>
+    </div>
+    <div class="split reverse">
+      <div class="media">
+        <img src="assets/albatross-concept.png" alt="Early concept sketch of glider airframe with folded wings">
+        <div class="caption">Early concept sketch</div>
+        <img src="assets/albatross-nasa-reference.jpg" alt="NASA archival photo of a Rogallo wing parafoil test">
+        <div class="caption reference-note">Reference image, NASA archival — Rogallo wing test, not our work. Used as a research reference for guided-descent concepts.</div>
+      </div>
+      <div class="text">
+        <p><strong>Architecture:</strong> Two pods mount on the outside of the airframe. The top pod is a shear-pin-retained clamshell that ejection charges split open at apogee to release a Rogallo-wing glider. The bottom pod holds the e-bay and sensors. A winch in a sealed compartment of the main body steers the glider through a ball-bearing pulley. I'm checking fitment before we cut airframe tube.</p>
+        <h3>Design decision: glider line routing</h3>
+        <p>The routing went through about five versions:</p>
+        <ul>
+          <li>Cradling the rocket from the bottom pod raised tumbling risk, so we added a tensioned center tether.</li>
+          <li>Routing the lines inside the body was ruled out at first because of the main chute's ejection.</li>
+          <li>Wrapping the lines outside conflicted with the rail buttons.</li>
+          <li>Final: route inside, over a ball-bearing pulley, to a sealed winch compartment. The sealed compartment protects the system from the ejection charge, and the pulley cuts friction so the line angle no longer matters.</li>
+        </ul>
+        <h3>Next</h3>
+        <ul>
+          <li>A Feb–Mar 2027 test flight with no glider deployment, to test whether a heavier bottom pod controls orientation (an idea from PDR feedback).</li>
+          <li>A drone-drop test of glider angle and line spacing, because static drop tests had no forward airspeed.</li>
+        </ul>
+        <span class="tag pending">preliminary design</span>
+      </div>
+    </div>
+  </section>
 
   <!-- AERONU - INTRO TO AIRFRAME -->
   <section class="project" id="airframe">
@@ -328,6 +457,16 @@
       </div>
       <div class="meta">Sep — Dec 2025</div>
     </div>
+    <div class="summary">
+      <p><span class="k">Goal</span>Design, simulate and build a 6-foot J-class rocket airframe that hits a target apogee.</p>
+      <p><span class="k">What I did</span>Designed it in OpenRocket and SolidWorks and fabricated it. Replaced a bent motor retainer less than a week before launch.</p>
+      <p><span class="k">Result</span>Flew to 3,093 ft, within 5% of the target apogee.</p>
+      <div class="spec-row">
+        <div class="spec"><span class="val">3,093 ft</span><span class="lbl">recorded apogee</span></div>
+        <div class="spec"><span class="val">±5%</span><span class="lbl">of target</span></div>
+        <div class="spec"><span class="val">Mach 0.4</span><span class="lbl">max velocity</span></div>
+      </div>
+    </div>
     <div class="split reverse">
       <div class="media">
         <video autoplay loop muted playsinline>
@@ -336,13 +475,8 @@
         <div class="caption">Motor ignition, St. Albans, VT — Dec 2025</div>
       </div>
       <div class="text">
-        <p>Designed, simulated, and built a 6-foot J-class rocket airframe using OpenRocket and SolidWorks, then fabricated it with laser cutting, hand tools, and epoxy.</p>
-        <p>Less than a week before launch, the motor retainer — epoxied in place and impossible to simply swap out — hit a curb during a transport mishap and bent. I designed and 3D-printed a replacement retainer with a metal clamp plate on short notice. The rocket flew to 3,000 feet, within 5% of the target apogee.</p>
-        <div class="spec-row">
-          <div class="spec"><span class="val">3,093 ft</span><span class="lbl">recorded apogee</span></div>
-          <div class="spec"><span class="val">±5%</span><span class="lbl">of target</span></div>
-          <div class="spec"><span class="val">Mach 0.4</span><span class="lbl">max velocity</span></div>
-        </div>
+        <p>Designed, simulated, and built a 6-foot J-class rocket airframe using OpenRocket and SolidWorks, then fabricated it with laser cutting, Dremel tools, 3D printing, and epoxy.</p>
+        <p>Less than a week before launch, the motor retainer — epoxied in place and impossible to simply swap out — hit a curb during a transport mishap and bent. I designed and 3D-printed a replacement retainer with a metal clamp plate on short notice. The rocket flew to 3,093 feet, within 5% of the target apogee.</p>
       </div>
     </div>
 
@@ -371,7 +505,7 @@
   </section>
 
   <!-- AERONU - AIRBRAKE -->
-  <section class="project">
+  <section class="project" id="airbrake">
     <div class="project-head">
       <div>
         <h2>Airbrake Rocketry Team</h2>
@@ -379,11 +513,16 @@
       </div>
       <div class="meta">Jan — Apr 2026</div>
     </div>
+    <div class="summary">
+      <p><span class="k">Goal</span>An airbrake that deploys drag tabs to hit a target apogee more precisely than a passive airframe can.</p>
+      <p><span class="k">What I did</span>Helped with ejection testing, fixed fitment problems on the hardware with hand tools, and updated the team's SolidWorks assembly to match what was built.</p>
+      <p><span class="k">Result</span>The airbrake launched successfully. The project is retired until late summer 2027.</p>
+    </div>
     <div class="split">
       <div class="text">
         <p>Joined the airbrake sub-team as it was resolving fitment and installation problems in a system designed to deploy drag tabs and hit a target apogee more precisely than a passive airframe can.</p>
-        <p>Managed the SolidWorks CAD assembly for the 6-person team, iterating on bay geometry, then conducted ejection testing and Design Safety Committee adjustments — adding nut pockets and refining mechanism connection placement using hand tools and a belt sander. The team wasn't able to acquire a motor before summer, so the finished assembly is still waiting on its first live test.</p>
-        <span class="tag">CAD assembly</span><span class="tag">ejection testing</span><span class="tag pending">flight test pending</span>
+        <p>After the design safety review and ejection testing, I fixed fitment problems on the hardware with hand tools, trimming rods that were too long and clearing a nut that was in the way. I then updated the 6-person team's SolidWorks assembly to match what was built, adding nut pockets and revising teammates' parts.</p>
+        <span class="tag">CAD assembly</span><span class="tag">ejection testing</span><span class="tag">launched</span>
       </div>
       <div class="media">
         <img src="assets/airbrake-cad.png" alt="CAD render of airbrake bay assembly inside body tube">
@@ -391,62 +530,7 @@
         <video autoplay loop muted playsinline>
           <source src="assets/airbrake-ejection-test.mp4" type="video/mp4">
         </video>
-        <div class="caption">Ejection charge / DSC ground test</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- AERONU - ALBATROSS -->
-  <section class="project">
-    <div class="project-head">
-      <div>
-        <h2>Project Albatross</h2>
-        <div class="project-sub">AeroNU, Northeastern Aerospace Club — Co-Lead</div>
-      </div>
-      <div class="meta">Aug 2026 — Present</div>
-    </div>
-    <div class="split reverse">
-      <div class="media">
-        <img src="assets/albatross-concept.png" alt="Early concept sketch of glider airframe with folded wings">
-        <div class="caption">Early concept sketch — folded-wing glider</div>
-        <img src="assets/albatross-nasa-reference.jpg" alt="NASA archival photo of a Rogallo wing parafoil test">
-        <div class="caption reference-note">Reference image, NASA archival — Rogallo wing test, not our work. Used as a research reference for guided-descent concepts.</div>
-      </div>
-      <div class="text">
-        <p>Our rockets come down under a standard parachute, which means the landing spot is mostly up to the wind — sometimes that's a farm field, sometimes it's the treeline at the edge of one. There's currently no way to steer that.</p>
-        <p>I'm co-leading a new initiative with another sophomore to design a guided-descent glider recovery system that can actually be steered to a landing zone. We're in the early concept phase now — defining what the system actually needs to do and reviewing early design directions as a team, with a target of a prototype glider and deployment mechanism by the end of 2026.</p>
-        <span class="tag pending">concept phase</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- SUMO ROBOT -->
-  <section class="project" id="sumo">
-    <div class="project-head">
-      <div>
-        <h2>Sumo Robot Competition</h2>
-        <div class="project-sub">Cornerstone of Engineering, Northeastern University</div>
-      </div>
-      <div class="meta">Course Project</div>
-    </div>
-    <div class="split">
-      <div class="text">
-        <p>Designed and built a competition sumo robot: an octagonal shell in AutoCAD, prototyped first in laser-cut cardboard and finalized in laser-cut plywood with hinged panels for access to the electronics inside.</p>
-        <p>Programmed the attack strategy in Python (Thonny), using an ultrasonic sensor to detect an opponent, distinguish the ring edge from open floor, and commit to an attack once a target was confirmed in range.</p>
-        <div class="spec-row">
-          <div class="spec"><span class="val">AutoCAD</span><span class="lbl">shell design</span></div>
-          <div class="spec"><span class="val">Python</span><span class="lbl">attack strategy</span></div>
-          <div class="spec"><span class="val">HC-SR04</span><span class="lbl">ultrasonic sensing</span></div>
-        </div>
-      </div>
-      <div class="media">
-        <div class="media-grid">
-          <img src="assets/sumo-shell.jpg" alt="Laser-cut plywood hexagonal shell with hinges, before and during assembly">
-          <img src="assets/sumo-chassis.png" alt="Robot chassis with breadboard, wiring, and wheels">
-          <img src="assets/sumo-code.png" alt="Python code implementing edge detection and attack logic">
-          <img src="assets/sumo-final.jpg" alt="Assembled sumo robot with red bumpers on a table">
-        </div>
-        <div class="caption">Shell iteration, electronics chassis, attack-strategy code, final build</div>
+        <div class="caption">Ejection test</div>
       </div>
     </div>
   </section>
@@ -460,25 +544,65 @@
       </div>
       <div class="meta">Jan — Apr 2026</div>
     </div>
+    <div class="summary">
+      <p><span class="k">Goal</span>An assistive mug for people with hand tremors that gives real-time feedback on temperature and whether the lid is seated.</p>
+      <p><span class="k">What I did</span>Designed the double-walled 3D-printed body, bayonet-mount electronics compartment and pivoting handle, built scaled models to test fitment and wiring, and programmed the electronics in MicroPython.</p>
+      <p><span class="k">Result</span>A working prototype with LED feedback for temperature and lid seating.</p>
+      <div class="spec-row">
+        <div class="spec"><span class="val">Ø80mm</span><span class="lbl">body diameter</span></div>
+        <div class="spec"><span class="val">90°</span><span class="lbl">handle rotation</span></div>
+        <div class="spec"><span class="val">RPi Pico</span><span class="lbl">MicroPython</span></div>
+      </div>
+    </div>
     <div class="split reverse">
       <div class="media">
         <img src="assets/steadysip-final.jpg" alt="Finished 3D-printed smart mug with red and green LED feedback lit">
         <div class="caption">Finished prototype, LED feedback active</div>
         <div class="media-grid">
-          <img src="assets/steadysip-drawing-body.png" alt="SolidWorks toleranced drawing of mug body">
-          <img src="assets/steadysip-drawing-lid.png" alt="SolidWorks drawing of mug lid">
+          <img src="assets/steadysip-drawing-body.png" alt="SolidWorks drawing of the mug body">
+          <img src="assets/steadysip-drawing-lid.png" alt="SolidWorks drawing of the mug lid">
           <img src="assets/steadysip-internals.jpg" alt="Breadboard electronics suspended inside the mug body during assembly">
           <img src="assets/steadysip-handle-detail.jpg" alt="CAD detail view of the rotating handle pivot mechanism">
         </div>
       </div>
       <div class="text">
         <p>Designed an assistive mug for people with hand tremors: a double-walled 3D-printed body, a bayonet-mount electronics compartment, and a handle that pivots 90 degrees on a simple screw-washer-nut joint while staying structurally secure.</p>
-        <p>Programmed a Raspberry Pi Pico in MicroPython to read a thermistor and a reed switch, driving dual RGB LEDs to give real-time feedback on temperature and whether the lid is properly seated. Getting the wire routing and wall thickness right took several rounds of reprinting.</p>
-        <div class="spec-row">
-          <div class="spec"><span class="val">Ø80mm</span><span class="lbl">body diameter</span></div>
-          <div class="spec"><span class="val">90°</span><span class="lbl">handle rotation</span></div>
-          <div class="spec"><span class="val">RPi Pico</span><span class="lbl">MicroPython</span></div>
+        <p>Programmed a Raspberry Pi Pico in MicroPython to read a thermistor and a reed switch, driving dual RGB LEDs to give real-time feedback on temperature and whether the lid is properly seated. I made several scaled models to test fitment and wiring, and getting the wire routing and wall thickness right took several rounds of reprinting.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUMO ROBOT -->
+  <section class="project" id="sumo">
+    <div class="project-head">
+      <div>
+        <h2>Sumo Robot Competition</h2>
+        <div class="project-sub">Cornerstone of Engineering, Northeastern University</div>
+      </div>
+      <div class="meta">Course Project</div>
+    </div>
+    <div class="summary">
+      <p><span class="k">Goal</span>A competition sumo robot that detects an opponent and the ring edge.</p>
+      <p><span class="k">What I did</span>Designed an octagonal shell in AutoCAD, prototyped it in laser-cut cardboard, built it in laser-cut plywood, and programmed the attack strategy in Python.</p>
+      <div class="spec-row">
+        <div class="spec"><span class="val">AutoCAD</span><span class="lbl">shell design</span></div>
+        <div class="spec"><span class="val">Python</span><span class="lbl">attack strategy</span></div>
+        <div class="spec"><span class="val">HC-SR04</span><span class="lbl">ultrasonic sensing</span></div>
+      </div>
+    </div>
+    <div class="split">
+      <div class="text">
+        <p>Designed and built a competition sumo robot: an octagonal shell in AutoCAD, prototyped first in laser-cut cardboard and finalized in laser-cut plywood with hinged panels for access to the electronics inside.</p>
+        <p>Programmed the attack strategy in Python (Thonny), using an ultrasonic sensor to detect an opponent, distinguish the ring edge from open floor, and commit to an attack once a target was confirmed in range.</p>
+      </div>
+      <div class="media">
+        <div class="media-grid">
+          <img src="assets/sumo-shell.jpg" alt="Laser-cut plywood octagonal shell with hinges, before and during assembly">
+          <img src="assets/sumo-chassis.png" alt="Robot chassis with breadboard, wiring, and wheels">
+          <img src="assets/sumo-code.png" alt="Python code implementing edge detection and attack logic">
+          <img src="assets/sumo-final.jpg" alt="Assembled sumo robot with red bumpers on a table">
         </div>
+        <div class="caption">Shell iteration, electronics chassis, attack-strategy code, final build</div>
       </div>
     </div>
   </section>
@@ -492,15 +616,20 @@
       </div>
       <div class="meta">Jun — Aug 2024<br>Supply Chain &amp; Risk Management Intern</div>
     </div>
+    <div class="summary">
+      <p><span class="k">Problem</span>Amgen needed a company-wide assessment of every system in use: how important each one is and how reliable.</p>
+      <p><span class="k">What I did</span>Cataloged 200+ systems with 80+ specialists, built a likelihood-and-consequence scoring policy, and presented findings to supply chain leadership.</p>
+      <p><span class="k">Result</span>To my knowledge, the report was adopted as the template for future risk assessments.</p>
+      <div class="spec-row">
+        <div class="spec"><span class="val">1 of 9</span><span class="lbl">selected, 900+ applicants</span></div>
+        <div class="spec"><span class="val">80+</span><span class="lbl">specialists engaged</span></div>
+        <div class="spec"><span class="val">200+</span><span class="lbl">systems cataloged</span></div>
+      </div>
+    </div>
     <div class="split">
       <div class="text">
         <p>Selected as 1 of 9 interns from 900+ applicants for a statewide internship program. Tasked with a company-wide systems risk assessment: identifying every system in use, consulting system owners on integrity and importance, and interpreting the results into a single report.</p>
         <p>Over two months, I collaborated with 80+ specialists to catalog 200+ systems, built a scoring policy to assess likelihood and consequence for each one, and presented the findings and recommendations to supply chain leadership. The report was, to my knowledge, adopted as the template for future risk assessments.</p>
-        <div class="spec-row">
-          <div class="spec"><span class="val">1 of 9</span><span class="lbl">selected, 900+ applicants</span></div>
-          <div class="spec"><span class="val">80+</span><span class="lbl">specialists engaged</span></div>
-          <div class="spec"><span class="val">200+</span><span class="lbl">systems cataloged</span></div>
-        </div>
       </div>
       <div class="media">
         <img src="assets/amgen-cleanroom.jpg" alt="Rajeev in cleanroom gear at Amgen facility">
@@ -516,7 +645,7 @@
 <footer id="contact">
   <div class="wrap">
     <div>
-      <h3>Rajeev Sen</h3>
+      <p class="footer-name">Rajeev Sen</p>
       <p style="max-width:40ch; color:#9AA1AD;">Mechanical Engineering, Northeastern University<br>Expected May 2029</p>
     </div>
     <div class="cols">
