@@ -267,6 +267,10 @@
     margin-bottom:4px;
   }
 
+  .media img.reference-img{width:auto; max-width:min(100%, 280px);}
+  .wide-figure{margin:0 0 40px; display:flex; flex-direction:column; gap:10px;}
+  .wide-figure img{width:100%; border:1px solid var(--line); background:#fff;}
+
   /* ---------- Design history ---------- */
   .evolution{margin-top:56px; display:grid; gap:36px;}
   .evo-title{font-size:1.3rem;}
@@ -536,11 +540,15 @@
         <div class="spec"><span class="val">&lt; 1,000 m</span><span class="lbl">apogee target</span></div>
       </div>
     </div>
+    <figure class="wide-figure">
+      <a class="zoom" href="assets/albatross-openrocket.jpg" target="_blank" rel="noopener"><img src="assets/albatross-openrocket.jpg" alt="OpenRocket side view of the 169 cm rocket with two external side pods, showing 2.18 caliber stability and a simulated apogee of 798 m"></a>
+      <figcaption class="caption">Current OpenRocket model: 2.18 cal stability, 798 m simulated apogee on a J210 motor</figcaption>
+    </figure>
     <div class="split reverse">
       <div class="media">
-        <img src="assets/albatross-concept.png" alt="Early concept sketch of glider airframe with folded wings">
-        <div class="caption">Early concept sketch</div>
-        <img src="assets/albatross-nasa-reference.jpg" alt="NASA archival photo of a Rogallo wing parafoil test">
+        <a class="zoom" href="assets/albatross-solidworks-exploded.jpg" target="_blank" rel="noopener"><img src="assets/albatross-solidworks-exploded.jpg" alt="Exploded side view of the in-progress SolidWorks model: nosecone, body sections, two side pods and fins"></a>
+        <div class="caption">SolidWorks model in progress, exploded</div>
+        <img class="reference-img" src="assets/albatross-nasa-reference.jpg" alt="NASA archival photo of a Rogallo wing parafoil test">
         <div class="caption reference-note">Reference image, NASA archival — Rogallo wing test, not our work. Used as a research reference for guided-descent concepts.</div>
       </div>
       <div class="text">
