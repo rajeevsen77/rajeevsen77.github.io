@@ -860,22 +860,24 @@
     <div class="split reverse">
       <div class="media">
         <div class="viewer" data-models="steadysip" role="img" aria-label="Interactive 3D model of the SteadySip mug body, inner wall and electronics compartment">
-          <img class="viewer-fallback" src="assets/steadysip-drawing-body.png" alt="SolidWorks drawing of the mug body">
+          <img class="viewer-fallback" src="assets/steadysip-final.jpg" alt="Finished 3D-printed smart mug">
           <span class="viewer-hint">Drag to rotate</span>
         </div>
         <div class="caption">Interactive 3D: mug body, inner wall and electronics compartment</div>
         <img src="assets/steadysip-final.jpg" alt="Finished 3D-printed smart mug with red and green LED feedback lit">
         <div class="caption">Finished prototype, LED feedback active</div>
+        <img src="assets/steadysip-drawing-body.png" alt="SolidWorks drawing of an earlier mug concept: an 80 mm cup on a 127 mm hexagonal base">
+        <div class="caption">Earlier concept: Ø80 mm cup on a 127 mm hexagonal base</div>
         <div class="media-grid">
-          <img src="assets/steadysip-drawing-body.png" alt="SolidWorks drawing of the mug body">
           <img src="assets/steadysip-drawing-lid.png" alt="SolidWorks drawing of the mug lid">
           <img src="assets/steadysip-internals.jpg" alt="Breadboard electronics suspended inside the mug body during assembly">
-          <img src="assets/steadysip-handle-detail.jpg" alt="CAD detail view of the rotating handle pivot mechanism">
+          <img src="assets/steadysip-handle-detail.jpg" alt="CAD detail view of the rotating handle pivot mechanism" style="grid-column:1/-1;">
         </div>
       </div>
       <div class="text">
         <p>Designed an assistive mug for people with hand tremors: a double-walled 3D-printed body, a bayonet-mount electronics compartment, and a handle that pivots 90 degrees on a simple screw-washer-nut joint while staying structurally secure.</p>
         <p>Programmed a Raspberry Pi Pico in MicroPython to read a thermistor and a reed switch, driving dual RGB LEDs to give real-time feedback on temperature and whether the lid is properly seated. I made several scaled models to test fitment and wiring, and getting the wire routing and wall thickness right took several rounds of reprinting.</p>
+        <p>An earlier version set the cup on a wide hexagonal base for stability and looks. It cut into the mug's volume, so the team moved to straight cylinders.</p>
       </div>
     </div>
   </section>
