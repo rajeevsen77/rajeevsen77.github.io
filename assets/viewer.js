@@ -79,7 +79,8 @@
     this.sets = el.dataset.models.split(',');
     this.current = null;
     this.explode = 0;
-    this.active = !coarse;
+    this.hero = el.hasAttribute('data-hero');
+    this.active = !coarse && !this.hero;
     this.visible = false;
     this.build();
   }
@@ -113,6 +114,17 @@
     this.controls.autoRotateSpeed = 1.2;
     this.controls.enabled = this.active;
     this.controls.addEventListener('start', function () { self.controls.autoRotate = false; });
+
+    if (this.hero) {
+      // hero viewport: no controls, just a slow turn and an explode cycle
+      this.controls.enabled = false;
+      this.controls.autoRotateSpeed = 0.9;
+      this.resize();
+      window.addEventListener('resize', function () { self.resize(); });
+      this.show(this.sets[0]);
+      this.loop();
+      return;
+    }
 
     // toolbar: view presets and zoom
     var bar = document.createElement('div');
@@ -198,7 +210,7 @@
         b.setAttribute('aria-pressed', self.sets[i] === key ? 'true' : 'false');
       });
     }
-    this.explodeLabel.hidden = !!set.noExplode;
+    if (this.explodeLabel) this.explodeLabel.hidden = !!set.noExplode;
     this.el.classList.add('is-loading');
     Promise.all(set.parts.map(loadGeometry)).then(function (geos) {
       if (self.current !== key) return;
@@ -209,11 +221,14 @@
       group.add(inner);
       self.parts = geos.map(function (geo, i) {
         if (!geo.attributes.normal) geo.computeVertexNormals();
-        var mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
-          color: COLORS[i % COLORS.length], metalness: 0.35, roughness: 0.55, flatShading: true
-        }));
+        var mesh = new THREE.Mesh(geo, self.hero
+          ? new THREE.MeshStandardMaterial({ color: 0x1d3150, metalness: 0.1, roughness: 0.8, flatShading: true,
+              transparent: true, opacity: 0.55, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 })
+          : new THREE.MeshStandardMaterial({ color: COLORS[i % COLORS.length], metalness: 0.35, roughness: 0.55, flatShading: true }));
         var edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 25),
-          new THREE.LineBasicMaterial({ color: 0x1a2333, transparent: true, opacity: 0.55 }));
+          self.hero
+            ? new THREE.LineBasicMaterial({ color: 0xa9c7ea, transparent: true, opacity: 0.9 })
+            : new THREE.LineBasicMaterial({ color: 0x1a2333, transparent: true, opacity: 0.55 }));
         var part = new THREE.Group();
         part.add(mesh); part.add(edges);
         inner.add(part);
@@ -261,7 +276,7 @@
       var reach = self.bayonet ? self.bayonet.lift : 0;
       self.parts.forEach(function (p) { reach = Math.max(reach, p.dir.length()); });
       self.radius += reach * 0.6;
-      self.radius *= set.fit || 1;
+      self.radius *= (set.fit || 1) * (self.hero ? 0.72 : 1);
       self.group = group;
       self.scene.add(group);
       self.applyExplode();
@@ -269,6 +284,7 @@
       self.el.classList.remove('is-loading');
     }).catch(function () {
       self.el.classList.remove('is-3d', 'is-loading');
+      self.el.classList.add('is-failed');
     });
   };
 
@@ -312,6 +328,14 @@
     (function tick() {
       requestAnimationFrame(tick);
       if (!self.visible) return;
+      if (self.hero && !reduceMotion && self.parts) {
+        // hold assembled, ease apart, hold exploded, ease back: 10 s cycle
+        var k = (performance.now() / 10000) % 1, e;
+        if (k < 0.3) e = 0; else if (k < 0.45) e = (k - 0.3) / 0.15;
+        else if (k < 0.8) e = 1; else if (k < 0.95) e = 1 - (k - 0.8) / 0.15; else e = 0;
+        self.explode = e * e * (3 - 2 * e);
+        self.applyExplode();
+      }
       self.controls.update();
       self.renderer.render(self.scene, self.camera);
     })();
@@ -319,7 +343,11 @@
 
   function init() {
     var els = document.querySelectorAll('.viewer[data-models]');
-    if (!els.length || !hasWebGL() || !window.THREE || !THREE.STLLoader || !THREE.OrbitControls) return;
+    if (!els.length) return;
+    if (!hasWebGL() || !window.THREE || !THREE.STLLoader || !THREE.OrbitControls) {
+      document.documentElement.classList.add('no-3d');
+      return;
+    }
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         var el = e.target;
