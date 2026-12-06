@@ -22,12 +22,12 @@
               'bai-final-static-b', 'bai-final-rb1', 'bai-final-rt1',
               'bai-final-sliding-a', 'bai-final-lb2', 'bai-final-lt2',
               'bai-final-sliding-b', 'bai-final-rb2', 'bai-final-rt2'],
-      // the two bottom grippers are mounted upside down, so their clamps lift downward
+      // every clamp lifts straight up along its pin
       offsets: {
         'bai-final-rb1': [0, 1, 0], 'bai-final-rt1': [0, 2, 0],
         'bai-final-rb2': [0, 1, 0], 'bai-final-rt2': [0, 2, 0],
-        'bai-final-lb1': [0, -1, 0], 'bai-final-lt1': [0, -2, 0],
-        'bai-final-lb2': [0, -1, 0], 'bai-final-lt2': [0, -2, 0]
+        'bai-final-lb1': [0, 1, 0], 'bai-final-lt1': [0, 2, 0],
+        'bai-final-lb2': [0, 1, 0], 'bai-final-lt2': [0, 2, 0]
       },
       unit: 0.35
     },
@@ -36,11 +36,12 @@
     'steadysip': {
       label: 'SteadySip',
       parts: ['steadysip-body', 'steadysip-inner-wall', 'steadysip-electronics'],
-      // the mug axis is +Z in the export; stand it upright and pull the
-      // inner wall up and the electronics compartment down
+      // the mug axis is +Z in the export; stand it upright. The explode
+      // plays the bayonet mount: the walls twist clockwise, then lift off
+      // the electronics compartment
       rotateX: -Math.PI / 2,
-      offsets: { 'steadysip-inner-wall': [0, 1, 0], 'steadysip-electronics': [0, -1, 0] },
-      unit: 0.4
+      bayonet: { turn: ['steadysip-body', 'steadysip-inner-wall'], about: 'steadysip-body', angle: -Math.PI / 6, lift: 0.6 },
+      view: 'low'
     }
   };
 
@@ -243,7 +244,21 @@
         p.base = p.obj.position.clone();
         p.dir = b.sub(a);
       });
-      var reach = 0;
+      if (set.bayonet) {
+        var bz = set.bayonet;
+        var ref = geos[set.parts.indexOf(bz.about)];
+        ref.computeBoundingBox();
+        var rc = ref.boundingBox.getCenter(new THREE.Vector3());
+        self.bayonet = {
+          turn: bz.turn, angle: bz.angle,
+          centre: new THREE.Vector3(rc.x, rc.y, 0),
+          lift: (ref.boundingBox.max.z - ref.boundingBox.min.z) * bz.lift
+        };
+        self.parts.forEach(function (p) { p.dir.set(0, 0, 0); });
+      } else {
+        self.bayonet = null;
+      }
+      var reach = self.bayonet ? self.bayonet.lift : 0;
       self.parts.forEach(function (p) { reach = Math.max(reach, p.dir.length()); });
       self.radius += reach * 0.6;
       self.radius *= set.fit || 1;
@@ -258,9 +273,17 @@
   };
 
   Viewer.prototype.applyExplode = function () {
-    var t = this.explode;
+    var t = this.explode, bz = this.bayonet;
     (this.parts || []).forEach(function (p) {
       p.obj.position.copy(p.base).addScaledVector(p.dir, t);
+      if (bz && bz.turn.indexOf(p.name) !== -1) {
+        // first half of the slider twists about the mug axis, second half lifts
+        var a = bz.angle * Math.min(1, t * 2);
+        var lift = bz.lift * Math.max(0, t * 2 - 1);
+        var c = bz.centre, cos = Math.cos(a), sin = Math.sin(a);
+        p.obj.rotation.z = a;
+        p.obj.position.set(c.x - (c.x * cos - c.y * sin), c.y - (c.x * sin + c.y * cos), lift);
+      }
     });
   };
 
@@ -269,7 +292,7 @@
     var vfov = this.camera.fov * Math.PI / 180;
     var hfov = 2 * Math.atan(Math.tan(vfov / 2) * this.camera.aspect);
     var d = (this.radius || 50) / Math.sin(Math.min(vfov, hfov) / 2) * 1.05;
-    var dirs = { iso: [1, 0.75, 1.15], front: [0, 0, 1], top: [0, 1, 0.0001], side: [0.15, 0.3, 1] };
+    var dirs = { iso: [1, 0.75, 1.15], front: [0, 0, 1], top: [0, 1, 0.0001], side: [0.15, 0.3, 1], low: [1, 0.35, 1.2] };
     var dir = new THREE.Vector3().fromArray(dirs[v]).normalize();
     this.camera.near = d / 100;
     this.camera.far = d * 20;
