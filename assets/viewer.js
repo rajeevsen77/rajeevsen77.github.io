@@ -40,7 +40,7 @@
       // plays the bayonet mount: the walls twist clockwise, then lift off
       // the electronics compartment
       rotateX: -Math.PI / 2,
-      bayonet: { turn: ['steadysip-body', 'steadysip-inner-wall'], about: 'steadysip-body', angle: Math.PI / 18, lift: 0.6 },
+      bayonet: { turn: ['steadysip-body', 'steadysip-inner-wall'], about: 'steadysip-body', angle: 8 * Math.PI / 180, lift: 0.6 },
       view: 'low'
     }
   };
